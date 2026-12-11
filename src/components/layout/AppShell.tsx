@@ -5,33 +5,42 @@ import Sidebar from './Sidebar';
 import { Menu, Sparkles } from 'lucide-react';
 import Link from 'next/link';
 
-export default function AppShell({ children }: { children: React.ReactNode }) {
+export default function AppShell({
+  children,
+}: {
+  children: React.ReactNode;
+}) {
   const [mobileOpen, setMobileOpen] = useState(false);
 
   return (
-    <div className="min-h-screen bg-[#0b0f1e]">
-      <Sidebar mobileOpen={mobileOpen} onMobileClose={() => setMobileOpen(false)} />
+    <div className="min-h-screen">
+      <Sidebar
+        mobileOpen={mobileOpen}
+        onMobileClose={() => setMobileOpen(false)}
+      />
 
-      <div className="lg:pl-56 flex flex-col min-h-screen">
-        {/* Mobile top bar */}
-        <header className="lg:hidden sticky top-0 z-20 flex items-center gap-3 px-4 h-14 bg-[#0d1120]/95 backdrop-blur-sm border-b border-[#1f2a45]">
+      <div className="flex min-h-screen flex-col lg:pl-[272px]">
+        <header className="sticky top-0 z-20 flex h-[68px] items-center gap-3 border-b border-white/60 bg-white/55 px-5 backdrop-blur-2xl lg:hidden">
           <button
+            type="button"
+            aria-label="Open navigation"
             onClick={() => setMobileOpen(true)}
-            className="p-1.5 text-slate-400 hover:text-slate-200 hover:bg-[#1a2035] rounded-lg transition-colors"
+            className="rounded-xl border border-white/80 bg-white/70 p-2 text-[#56516e] shadow-sm transition hover:bg-white"
           >
-            <Menu className="w-5 h-5" />
+            <Menu className="h-5 w-5" />
           </button>
-          <Link href="/" className="flex items-center gap-2">
-            <div className="w-6 h-6 rounded-lg bg-violet-600 flex items-center justify-center">
-              <Sparkles className="w-3.5 h-3.5 text-white" />
-            </div>
-            <span className="font-bold text-white text-sm">
-              Brief<span className="text-violet-400">Ready</span>
+
+          <Link href="/" className="flex items-center gap-2.5">
+            <span className="flex h-8 w-8 items-center justify-center rounded-xl bg-gradient-to-br from-[#8468df] to-[#6289dd] text-white shadow-md shadow-violet-200">
+              <Sparkles className="h-4 w-4" />
+            </span>
+            <span className="text-[15px] font-bold tracking-tight text-[#29263d]">
+              Brief<span className="text-[#7658d5]">Ready</span>
             </span>
           </Link>
         </header>
 
-        <main className="flex-1">{children}</main>
+        <main className="min-w-0 flex-1">{children}</main>
       </div>
     </div>
   );

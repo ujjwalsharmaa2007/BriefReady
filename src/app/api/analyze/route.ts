@@ -1,5 +1,5 @@
 import { NextRequest, NextResponse } from 'next/server';
-import { callAI, getActiveProvider } from '@/lib/ai/provider';
+import { callAIWithProvider, getConfiguredProviders } from '@/lib/ai/provider';
 import { ANALYSIS_SYSTEM_PROMPT, ANALYSIS_USER_PROMPT } from '@/lib/ai/prompts';
 import { AnalysisResultSchema, AnalyzeRequestSchema } from '@/lib/validation/schemas';
 import { verifySourcePhrase } from '@/lib/utils';
@@ -18,18 +18,19 @@ export async function POST(request: NextRequest) {
 
     const { original_request } = parsed.data;
 
-    const provider = getActiveProvider();
-    if (!provider) {
+    if (getConfiguredProviders().length === 0) {
       return NextResponse.json(
         {
-          error: 'No AI provider configured. Add GROQ_API_KEY, GEMINI_API_KEY, or OPENAI_API_KEY to your .env.local file.',
+          error: 'No AI provider configured. Add GROQ_API_KEY or OPENAI_API_KEY to your .env.local file.',
           setup_required: true,
         },
         { status: 503 }
       );
     }
 
-    const rawResponse = await callAI(ANALYSIS_SYSTEM_PROMPT, ANALYSIS_USER_PROMPT(original_request));
+    const aiResult = await callAIWithProvider(ANALYSIS_SYSTEM_PROMPT, ANALYSIS_USER_PROMPT(original_request));
+    const rawResponse = aiResult.text;
+    const provider = aiResult.provider;
 
     // Strip markdown code fences if present
     const cleaned = rawResponse

@@ -14,10 +14,14 @@ export const metadata: Metadata = {
   keywords: 'project brief, requirements, AI, freelancer, clarity, client communication',
 };
 
-export default function RootLayout({ children }: { children: React.ReactNode }) {
+export default function RootLayout({
+  children,
+}: {
+  children: React.ReactNode;
+}) {
   return (
     <html lang="en" className={inter.variable}>
-      <body className="font-sans antialiased bg-[#080c18] text-white min-h-screen">
+      <body className="min-h-screen antialiased">
         {children}
       </body>
     </html>
