@@ -34,4 +34,4 @@ flowchart LR
     E --> G
 ```
 
-🌐 **Live Website:** [OPEN BRIEFREADY](https://your-actual-vercel-url.vercel.app)
+🌐 **Live Website:** https://briefready-jyr8zd5ew-ujjwal-0e04.vercel.app/settings
