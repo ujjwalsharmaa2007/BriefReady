@@ -1,2 +1,1 @@
-# BriefReady
- Independent experimental MVP of BriefReady
+🌐 **Live Website:** [OPEN BRIEFREADY](https://your-actual-vercel-url.vercel.app)
