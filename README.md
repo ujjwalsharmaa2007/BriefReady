@@ -34,4 +34,3 @@ flowchart LR
     E --> G
 ```
 
-🌐 **Live Website:** https://briefready-jyr8zd5ew-ujjwal-0e04.vercel.app/settings
